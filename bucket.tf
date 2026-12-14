@@ -132,4 +132,12 @@ module "vpc_flow_logs_bucket" {
       }
     }
   }
+
+  lifecycle_rule = var.flow_logs_bucket_expiration_days == null ? [] : [
+    {
+      id         = "expire-flow-logs"
+      enabled    = true
+      expiration = { days = var.flow_logs_bucket_expiration_days }
+    }
+  ]
 }

@@ -215,6 +215,16 @@ variable "flow_logs_bucket_encryption_key_arn" {
   type        = string
   default     = null
 }
+variable "flow_logs_bucket_expiration_days" {
+  description = "Days after which flow log objects in the default bucket are deleted. Null keeps them forever."
+  type        = number
+  default     = null
+
+  validation {
+    condition     = var.flow_logs_bucket_expiration_days == null ? true : var.flow_logs_bucket_expiration_days > 0
+    error_message = "flow_logs_bucket_expiration_days must be greater than 0, or null to keep objects forever."
+  }
+}
 variable "flow_logs_bucket_enable_override" {
   description = "Enable override for s3 bucket name. You must pass flow_logs_bucket_override_name"
   type        = bool
