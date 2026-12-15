@@ -153,6 +153,17 @@ variable "flow_logs_enable" {
   type        = bool
 }
 
+variable "flow_logs_destination_arn" {
+  description = "ARN of an existing S3 bucket, optionally with a folder (arn:aws:s3:::bucket/folder), that receives the flow logs instead of the module's bucket. The bucket can be in another account and must allow delivery.logs.amazonaws.com to write. The module's bucket is still created. Null sends flow logs to the module's bucket."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.flow_logs_destination_arn == null || can(regex("^arn:aws[a-z-]*:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](/.+)?$", var.flow_logs_destination_arn))
+    error_message = "flow_logs_destination_arn must be an S3 bucket ARN, optionally followed by /folder, or null."
+  }
+}
+
 variable "flow_logs_bucket_attach_policy" {
   description = "Flag to attach policy to the bucket"
   type        = bool
