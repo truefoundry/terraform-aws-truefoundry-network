@@ -1,7 +1,10 @@
 locals {
   vpc_name = "${var.cluster_name}-vpc"
 
-  flow_logs_bucket_arn = var.flow_logs_enable ? module.vpc_flow_logs_bucket[0].s3_bucket_arn : null
+  # No bucket of our own when the flow logs go to an existing one (flow_logs_destination_arn).
+  flow_logs_create_bucket = var.flow_logs_enable && var.flow_logs_destination_arn == null
+
+  flow_logs_bucket_arn = local.flow_logs_create_bucket ? module.vpc_flow_logs_bucket[0].s3_bucket_arn : null
 
   default_tags = {
     "truefoundry-terraform-module" = "network"
