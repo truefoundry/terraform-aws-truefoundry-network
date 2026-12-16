@@ -53,8 +53,13 @@ run "external_destination" {
   }
 
   assert {
-    condition     = length(module.vpc_flow_logs_bucket) == 1
-    error_message = "the module's flow log bucket should still be created"
+    condition     = length(module.vpc_flow_logs_bucket) == 0
+    error_message = "the module's flow log bucket should not be created when an external destination is set"
+  }
+
+  assert {
+    condition     = length(data.aws_iam_policy_document.flow_logs_bucket_policy) == 0
+    error_message = "no bucket policy should be built for an external destination"
   }
 }
 

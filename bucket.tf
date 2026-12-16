@@ -1,5 +1,5 @@
 data "aws_iam_policy_document" "flow_logs_bucket_policy" {
-  count = var.flow_logs_enable ? 1 : 0
+  count = local.flow_logs_create_bucket ? 1 : 0
   statement {
     sid    = "SecureTransportOnly"
     effect = "Deny"
@@ -80,7 +80,7 @@ data "aws_iam_policy_document" "flow_logs_bucket_policy" {
 }
 
 module "vpc_flow_logs_bucket" {
-  count   = var.flow_logs_enable ? 1 : 0
+  count   = local.flow_logs_create_bucket ? 1 : 0
   source  = "terraform-aws-modules/s3-bucket/aws"
   version = "5.9.1"
 

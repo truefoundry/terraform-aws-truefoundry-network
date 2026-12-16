@@ -154,7 +154,7 @@ variable "flow_logs_enable" {
 }
 
 variable "flow_logs_destination_arn" {
-  description = "ARN of an existing S3 bucket, optionally with a folder (arn:aws:s3:::bucket/folder), that receives the flow logs instead of the module's bucket. The bucket can be in another account and must allow delivery.logs.amazonaws.com to write. The module's bucket is still created. Null sends flow logs to the module's bucket."
+  description = "ARN of an existing S3 bucket, optionally with a folder (arn:aws:s3:::bucket/folder), that receives the flow logs instead of the module's bucket. The bucket can be in another account and must allow delivery.logs.amazonaws.com to write. The module creates no bucket (nor bucket policy) when this is set; moving an existing VPC to it destroys the module's bucket, so empty it first (force_destroy is off by default). Null sends flow logs to the module's bucket."
   type        = string
   default     = null
 
